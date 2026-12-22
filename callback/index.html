@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Candy Hermes Ads · Autorización</title>
+<style>body{font-family:system-ui,sans-serif;background:#FFF6F1;color:#4A1531;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+</head>
+<body>
+<p id="m">Completando la autorización…</p>
+<script>
+// Puente del inicio de sesión de Meta: reenvía la respuesta al programa local que la espera
+// en este mismo equipo (http://localhost:27890/callback). No guarda ni envía nada a otro sitio.
+(function () {
+  var q = window.location.search || "";
+  if (q.indexOf("code=") === -1 && q.indexOf("error=") === -1) {
+    document.getElementById("m").textContent = "No hay ninguna autorización pendiente.";
+    return;
+  }
+  window.location.replace("http://localhost:27890/callback" + q);
+})();
+</script>
+</body>
+</html>
